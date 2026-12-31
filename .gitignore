@@ -1,0 +1,5 @@
+# regional ERA5 subsets and gridded results (fallback DATA_DIR)
+data/
+
+.ipynb_checkpoints/
+__pycache__/

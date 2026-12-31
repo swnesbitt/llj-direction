@@ -1,0 +1,17 @@
+# Fallback environment for llj_direction.ipynb (the notebook also runs as is in the existing py3 environment)
+name: llj-direction
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - xarray
+  - zarr>=3
+  - gcsfs
+  - netcdf4
+  - scikit-image
+  - matplotlib-base
+  - cartopy
+  - ipykernel
