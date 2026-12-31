@@ -6,11 +6,45 @@ Low-level jets (LLJs) in ARCO ERA5 over the Northeast US and surroundings: ident
 
 - `llj_direction.ipynb`: the whole workflow (read ERA5, identify jets, group by direction, catalog, IVT and precipitation, figures). It is saved with the outputs of a run in the `py3` environment.
 - `output/`: the figures (PNG) and tables (CSV) of that run. Rerunning the notebook overwrites them.
-- `environment.yml`: a fallback conda environment, only needed if `py3` is not an option.
+- `environment.yml`: a conda environment with the libraries listed under Requirements.
+
+## Requirements
+
+Python 3.11 or 3.12 (both tested) and the libraries below. The notebook imports the first nine directly; netCDF4 is the backend xarray uses to write and read the cached subsets and gridded results, and ipykernel runs the notebook in Jupyter. The versions are those of the two environments the notebook was run in on 2026-12-31.
+
+| Library | Used for | `py3` on keeling (Python 3.11.0) | Python 3.12.16 |
+|---|---|---|---|
+| numpy | array math | 1.26.4 | 2.5.5 |
+| pandas | region and hourly tables, time handling | 2.3.3 | 3.1.2 |
+| scipy | region statistics (`scipy.ndimage`) | 1.10.1 | 1.18.1 |
+| xarray | datasets, zarr and NetCDF input and output | 2026.2.0 | 2026.12.0 |
+| zarr | reading the ARCO ERA5 store | 3.1.5 | 3.5.0 |
+| gcsfs | anonymous access to Google Cloud Storage | 2024.2.0 | 2026.12.0 |
+| scikit-image | region labeling (`measure.label`, `segmentation.flood`) | 0.20.0 | 0.26.0 |
+| matplotlib | figures | 3.7.1 | 3.11.2 |
+| cartopy | maps | 0.21.1 | 0.26.0 |
+| netCDF4 | NetCDF backend for xarray | 1.6.2 | 1.7.6 |
+| ipykernel | Jupyter kernel | 6.21.3 | 7.4.0 |
+
+Everything else the notebook imports (`os`, `pathlib`, `site`, `sys`, `time`, `warnings`) is in the Python standard library. Other packages arrive as dependencies of the ones above: fsspec and aiohttp with gcsfs, numcodecs with zarr, and pyproj, shapely and pyshp with cartopy.
+
+matplotlib must be 3.7 or newer (the figure legends are placed outside the axes). zarr 2 was not tested.
+
+With conda:
+
+    conda env create -f environment.yml      # makes an environment named llj-direction
+    # or, into an environment you already have:
+    conda install -c conda-forge numpy pandas scipy xarray "zarr>=3" gcsfs netcdf4 scikit-image matplotlib-base cartopy ipykernel
+
+With pip:
+
+    pip install numpy pandas scipy xarray "zarr>=3" gcsfs netCDF4 scikit-image matplotlib cartopy ipykernel
+
+cartopy also downloads the Natural Earth map files it needs the first time a map is drawn.
 
 ## Running
 
-Use a Jupyter kernel from the `py3` environment (`/data/NASA/a/snesbitt/mambaforge/envs/py3`). Tested there on 2026-12-31: Python 3.11.0, numpy 1.26.4, xarray 2026.2.0, zarr 3.1.5, gcsfs 2024.2.0, scikit-image 0.20.0, matplotlib 3.7.1, cartopy 0.21.1. It also runs on Python 3.12 with numpy 2.5, pandas 3.1, scikit-image 0.26 and cartopy 0.26. If `py3` is not registered as a kernel yet:
+On keeling, use a Jupyter kernel from the `py3` environment (`/data/NASA/a/snesbitt/mambaforge/envs/py3`), which has everything listed under Requirements. If `py3` is not registered as a kernel yet:
 
     /data/NASA/a/snesbitt/mambaforge/envs/py3/bin/python -m ipykernel install --user --name py3
 
